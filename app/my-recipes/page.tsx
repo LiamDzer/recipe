@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-const PAGE_SIZE = 25;
+const PAGE_SIZE = 9;
 
 function RecipeCard({
   recipe,

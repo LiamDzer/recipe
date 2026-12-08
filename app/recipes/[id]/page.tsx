@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { addComment, deleteComment } from "./comment-actions";
 import DeleteRecipeButton from "@/components/delete-recipe-button";
+import EditRecipeButton from "@/components/edit-recipe-button";
 
 export default async function RecipeDetailPage({
   params,
@@ -217,10 +218,20 @@ export default async function RecipeDetailPage({
 
             {/* ─── Delete (owner only) ─── */}
             {user?.id === recipe.user_id && (
-              <div className="pt-4 border-t border-gray-100">
-                <DeleteRecipeButton recipeId={recipe.id} />
-              </div>
-            )}
+  <div className="pt-4 border-t border-gray-100 flex gap-3">
+    <EditRecipeButton
+      recipe={{
+        id: recipe.id,
+        title: recipe.title,
+        description: recipe.description ?? null,
+        ingredients: recipe.ingredients ?? null,
+        instructions: recipe.instructions ?? null,
+        image_url: recipe.image_url ?? null,
+      }}
+    />
+    <DeleteRecipeButton recipeId={recipe.id} />
+  </div>
+)}
 
             <p className="text-xs text-gray-400 pt-4 border-t border-gray-100">
               Added {new Date(recipe.created_at).toLocaleDateString()}
